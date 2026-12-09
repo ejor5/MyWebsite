@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/index.css?v=20260908-thm-image">
+    <link rel="stylesheet" href="/index.css?v=20261208-note-layout">
 </head>
 <body class="subpage note-article-page">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -21,51 +21,50 @@
     </header>
     <main class="page-shell" id="main">
         <article class="notes-article">
-            <header class="notes-article-head cybersummer-head">
-                <a href="/writing/">← All notes</a>
-                <p class="eyebrow">Career story / Summer 2026</p>
+            <header class="notes-article-head">
                 <h1>CyberSummer: from foundations to <em>investigation.</em></h1>
-                <p class="article-technical-title">Summer 2026 / training and hands-on investigations</p>
-                <p>This summer, I began treating security as a set of questions I could investigate: what happened, what evidence supports it, what assumptions am I making, and what would prove me wrong?</p>
+                <p class="notes-article-meta">Career story / Summer 2026</p>
+                <p class="notes-article-subtitle">Summer 2026 / training and hands-on investigations</p>
             </header>
-            <div class="notes-article-grid">
-                <aside>
-                    <p>Training and practice</p>
-                    <strong>Pre-Security completed</strong>
-                    <strong>Windows telemetry</strong>
-                    <strong>Network investigation</strong>
-                </aside>
-                <div class="notes-prose cybersummer-prose">
-                    <h2 id="security-foundations">Understand the system before trying to secure it</h2>
-                    <p>I completed TryHackMe’s Pre-Security path in Summer 2026. It helped me connect the pieces underneath a security alert: the computer running the software, the operating system recording activity, and the network carrying the traffic.</p>
-                    <p>The seven modules covered:</p>
+            <div class="notes-prose">
+                <p class="notes-article-intro">This summer, I began treating security as a set of questions I could investigate: what happened, what evidence supports it, what assumptions am I making, and what would prove me wrong?</p>
+                <h2 id="security-foundations">Understand the system before trying to secure it</h2>
+                <p>I completed TryHackMe’s Pre-Security path in Summer 2026. It helped me connect the pieces underneath a security alert: the computer running the software, the operating system recording activity, and the network carrying the traffic.</p>
+                <p>The seven modules covered:</p>
+                <ul>
+                    <li><strong>Introduction to Cyber Security:</strong> how offensive and defensive security differ, and the kinds of work people do in each.</li>
+                    <li><strong>Computer Fundamentals:</strong> the hardware inside a computer and how those basics extend to cloud computing.</li>
+                    <li><strong>Operating Systems Basics:</strong> working with Windows and Linux through both graphical interfaces and the command line.</li>
+                    <li><strong>Software Basics:</strong> how software handles data, with introductory exercises in Python, JavaScript, and SQL.</li>
+                    <li><strong>Network Fundamentals:</strong> how computers communicate and the weaknesses that can affect those connections.</li>
+                    <li><strong>How the Web Works:</strong> what happens behind a website and how its underlying parts work together.</li>
+                    <li><strong>Attacks and Defenses:</strong> how attackers and defenders approach a system, how data is protected, and how attacks and defenses work in practice.</li>
+                </ul>
+                <p>I used those foundations in my own labs. With Pi-hole, I had to work out which DNS resolver a device was actually using. With Windows and Wazuh, I had to connect an action on the machine to the event it produced. Those were useful ways to find out whether I understood the system well enough to explain what I was seeing.</p>
+                <figure class="notes-proof">
+                    <a href="/assets/tryhackme-pre-security-completion.png"><img src="/assets/tryhackme-pre-security-completion.png" alt="TryHackMe activity for ejor5 confirming completion of the Pre Security path and three of its modules" width="976" height="981" loading="lazy" decoding="async"></a>
+                    <figcaption>My TryHackMe Pre-Security completion record. Open the image to view it full size.</figcaption>
+                </figure>
+                <h2>Inspect the telemetry directly</h2>
+                <p>I installed Sysmon on my Windows machine and inspected its telemetry in Windows Event Viewer. I also examined native Windows Security logs and queried them with PowerShell.</p>
+                <p>Separately, in my <a href="/projects/wazuh-siem-lab/">Wazuh lab</a>, I connected a Windows agent, generated known account activity, and traced the corresponding Windows EventChannel alerts. That demonstrated collection, search, and basic triage. My direct Sysmon practice does not establish a completed Sysmon-to-Wazuh ingestion or detection pipeline.</p>
+                <p>My <a href="/writing/pihole-dns-investigation/">Pi-hole investigation</a> applied the same approach to DNS filtering, DHCP, IPv4/IPv6, and the network’s routing and gateway configuration.</p>
+                <h2>Ask what the evidence supports</h2>
+                <p>My Wazuh study became more specific: could it reliably detect suspicious PowerShell execution? What telemetry would support that detection, what assumptions would it make, and what could cause a false positive or false negative? These were investigation questions, not claims that I had built or validated those detections.</p>
+                <p>I practiced separating the raw event, the tool’s interpretation, my inference, and the final conclusion. The useful loop was to identify the telemetry, gather evidence, inspect the alert, verify the underlying activity, and consider alternative explanations before deciding what the evidence supported.</p>
+                <h2>Keep up with what’s changing</h2>
+                <p>Security has become something I follow outside my labs, too. As of September 2026, I’ve listened to more than 75 episodes of CyberWire Daily and plan to keep it in my routine. I also watch NetworkChuck and other technical creators, and listen to Darknet Diaries to explore security stories and unfamiliar technology in more depth.</p>
+                <p>The pace is part of the appeal: new vulnerabilities and attack techniques give me more questions to investigate. I want to understand what changed, which systems it affects, and what a defender would need to check. <a href="/writing/security-keeps-moving/">More on how I stay current →</a></p>
+                <h2>Next steps</h2>
+                <p>I plan to continue TryHackMe security training through Winter 2026–27. For Wazuh, the next milestone is to ingest a Sysmon process-creation event and correlate it with a Windows account event in a documented investigation.</p>
+                <aside class="notes-endmatter">
+                    <p><strong>Training and practice</strong></p>
                     <ul>
-                        <li><strong>Introduction to Cyber Security:</strong> how offensive and defensive security differ, and the kinds of work people do in each.</li>
-                        <li><strong>Computer Fundamentals:</strong> the hardware inside a computer and how those basics extend to cloud computing.</li>
-                        <li><strong>Operating Systems Basics:</strong> working with Windows and Linux through both graphical interfaces and the command line.</li>
-                        <li><strong>Software Basics:</strong> how software handles data, with introductory exercises in Python, JavaScript, and SQL.</li>
-                        <li><strong>Network Fundamentals:</strong> how computers communicate and the weaknesses that can affect those connections.</li>
-                        <li><strong>How the Web Works:</strong> what happens behind a website and how its underlying parts work together.</li>
-                        <li><strong>Attacks and Defenses:</strong> how attackers and defenders approach a system, how data is protected, and how attacks and defenses work in practice.</li>
+                        <li>Pre-Security completed</li>
+                        <li>Windows telemetry</li>
+                        <li>Network investigation</li>
                     </ul>
-                    <p>I used those foundations in my own labs. With Pi-hole, I had to work out which DNS resolver a device was actually using. With Windows and Wazuh, I had to connect an action on the machine to the event it produced. Those were useful ways to find out whether I understood the system well enough to explain what I was seeing.</p>
-                    <figure class="training-completion">
-                        <a href="/assets/tryhackme-pre-security-completion.png"><img src="/assets/tryhackme-pre-security-completion.png" alt="TryHackMe activity for ejor5 confirming completion of the Pre Security path and three of its modules" width="976" height="981" loading="lazy" decoding="async"></a>
-                        <figcaption>My TryHackMe Pre-Security completion record. Open the image to view it full size.</figcaption>
-                    </figure>
-                    <h2>Inspect the telemetry directly</h2>
-                    <p>I installed Sysmon on my Windows machine and inspected its telemetry in Windows Event Viewer. I also examined native Windows Security logs and queried them with PowerShell.</p>
-                    <p>Separately, in my <a href="/projects/wazuh-siem-lab/">Wazuh lab</a>, I connected a Windows agent, generated known account activity, and traced the corresponding Windows EventChannel alerts. That demonstrated collection, search, and basic triage. My direct Sysmon practice does not establish a completed Sysmon-to-Wazuh ingestion or detection pipeline.</p>
-                    <p>My <a href="/writing/pihole-dns-investigation/">Pi-hole investigation</a> applied the same approach to DNS filtering, DHCP, IPv4/IPv6, and the network’s routing and gateway configuration.</p>
-                    <h2>Ask what the evidence supports</h2>
-                    <p>My Wazuh study became more specific: could it reliably detect suspicious PowerShell execution? What telemetry would support that detection, what assumptions would it make, and what could cause a false positive or false negative? These were investigation questions, not claims that I had built or validated those detections.</p>
-                    <p>I practiced separating the raw event, the tool’s interpretation, my inference, and the final conclusion. The useful loop was to identify the telemetry, gather evidence, inspect the alert, verify the underlying activity, and consider alternative explanations before deciding what the evidence supported.</p>
-                    <h2>Keep up with what’s changing</h2>
-                    <p>Security has become something I follow outside my labs, too. As of September 2026, I’ve listened to more than 75 episodes of CyberWire Daily and plan to keep it in my routine. I also watch NetworkChuck and other technical creators, and listen to Darknet Diaries to explore security stories and unfamiliar technology in more depth.</p>
-                    <p>The pace is part of the appeal: new vulnerabilities and attack techniques give me more questions to investigate. I want to understand what changed, which systems it affects, and what a defender would need to check. <a href="/writing/security-keeps-moving/">More on how I stay current →</a></p>
-                    <h2>Next steps</h2>
-                    <p>I plan to continue TryHackMe security training through Winter 2026–27. For Wazuh, the next milestone is to ingest a Sysmon process-creation event and correlate it with a Windows account event in a documented investigation.</p>
-                </div>
+                </aside>
             </div>
         </article>
     </main>
